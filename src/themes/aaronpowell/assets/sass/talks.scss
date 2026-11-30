@@ -1,4 +1,6 @@
-@import "./variables.scss";
+@use "sass:color";
+
+@use "variables.scss";
 
 .talks {
     section.container {
@@ -50,7 +52,7 @@
     }
 }
 
-@media (max-width: $small) {
+@media (max-width: variables.$small) {
     .talks {
         section.container {
             grid-template-columns: 1fr;
@@ -77,14 +79,14 @@
                     display: inline-block;
                     padding: 10px;
                     border: 1px solid #fff;
-                    box-shadow: 0 0 0 1px $primaryHighlightColour;
-                    background-color: $primaryHighlightColour;
+                    box-shadow: 0 0 0 1px variables.$primaryHighlightColour;
+                    background-color: variables.$primaryHighlightColour;
                     color: #fff;
                     transition: background-color 0.2s ease-in;
 
                     &:hover {
                         transition: background-color 0.2s ease-in;
-                        background-color: darken($primaryHighlightColour, 10%);
+                        background-color: color.adjust(variables.$primaryHighlightColour, $lightness: -10%, $space: hsl);
                     }
                 }
 

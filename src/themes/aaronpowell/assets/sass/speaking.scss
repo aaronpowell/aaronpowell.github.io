@@ -1,4 +1,4 @@
-@import "./_variables.scss";
+@use "_variables.scss";
 
 #speaking {
     display: grid;
@@ -11,7 +11,7 @@
     }
 }
 
-@media (max-width: $small) {
+@media (max-width: variables.$small) {
     #speaking {
         display: block;
     }

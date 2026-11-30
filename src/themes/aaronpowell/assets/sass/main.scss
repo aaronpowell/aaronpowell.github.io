@@ -1,3 +1,10 @@
+@use "sass:color";
+@use "sass:meta";
+@use "_variables.scss";
+@use "../fontawesome/scss/variables" as fa-variables with (
+    $fa-font-path: variables.$fa-font-path
+);
+
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Fira+Code:wght@400;500&display=swap");
 
 @font-face {
@@ -45,42 +52,41 @@
     font-display: swap;
 }
 
-@import "./_variables.scss";
-@import "./scaffolding.scss";
-@import "./nav.scss";
-@import "./banner.scss";
-@import "./about.scss";
-@import "./speaking.scss";
-@import "./footer.scss";
-@import "./series.scss";
-@import "./talks.scss";
-@import "./contact.scss";
-@import "./chroma.scss";
+@include meta.load-css("scaffolding.scss");
+@include meta.load-css("nav.scss");
+@include meta.load-css("banner.scss");
+@include meta.load-css("about.scss");
+@include meta.load-css("speaking.scss");
+@include meta.load-css("footer.scss");
+@include meta.load-css("series.scss");
+@include meta.load-css("talks.scss");
+@include meta.load-css("contact.scss");
+@include meta.load-css("chroma.scss");
 
-@import "../fontawesome/scss/fontawesome.scss";
-@import "../fontawesome/scss/solid.scss";
-@import "../fontawesome/scss/brands.scss";
+@include meta.load-css("../fontawesome/scss/fontawesome.scss");
+@include meta.load-css("../fontawesome/scss/solid.scss");
+@include meta.load-css("../fontawesome/scss/brands.scss");
 
-@import "./githubShortcode.scss";
+@include meta.load-css("githubShortcode.scss");
 
 :root {
-    @include set-theme(light);
+    @include variables.set-theme(light);
     --font-body: "Inter", "Poppins", "Helvetica", Arial, sans-serif;
     --font-heading: "Space Grotesk", "Inter", "Helvetica", Arial, sans-serif;
     --font-code: "Fira Code", monospace;
 }
 
 :root[data-theme="dark"] {
-    @include set-theme(dark);
+    @include variables.set-theme(dark);
 }
 
 :root[data-theme="light"] {
-    @include set-theme(light);
+    @include variables.set-theme(light);
 }
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) {
-        @include set-theme(dark);
+        @include variables.set-theme(dark);
     }
 }
 
@@ -92,12 +98,12 @@
 
 html {
     font-size: 16px;
-    background-color: $color-background;
+    background-color: variables.$color-background;
     scroll-behavior: smooth;
 }
 
 body {
-    color: var(--color-text-primary, #{$primaryTextColour});
+    color: var(--color-text-primary, #{variables.$primaryTextColour});
     font-size: 1.05rem;
     font-family: var(
         --font-body,
@@ -124,8 +130,8 @@ body {
         ),
         linear-gradient(
             180deg,
-            var(--bg-gradient-start, #{$color-background}) 0%,
-            var(--bg-gradient-end, #{$color-background-accent}) 100%
+            var(--bg-gradient-start, #{variables.$color-background}) 0%,
+            var(--bg-gradient-end, #{variables.$color-background-accent}) 100%
         );
 }
 
@@ -140,7 +146,7 @@ main {
 }
 
 a {
-    color: var(--color-link, #{$primaryHeaderColour});
+    color: var(--color-link, #{variables.$primaryHeaderColour});
     text-decoration: none;
     transition:
         color 0.2s ease,
@@ -150,13 +156,13 @@ a {
 
 a:hover,
 a:focus {
-    color: var(--color-link-hover, #{lighten($primaryHighlightColour, 12%)});
+    color: var(--color-link-hover, #{color.adjust(variables.$primaryHighlightColour, $lightness: 12%, $space: hsl)});
     text-shadow: 0 0 12px var(--color-link-shadow, rgba(56, 189, 248, 0.55));
 }
 
 a:focus-visible {
     outline: 2px solid
-        var(--accent-hover, #{lighten($primaryHighlightColour, 18%)});
+        var(--accent-hover, #{color.adjust(variables.$primaryHighlightColour, $lightness: 18%, $space: hsl)});
     outline-offset: 3px;
 }
 
@@ -171,7 +177,7 @@ h2,
 h3,
 h4,
 strong {
-    color: var(--color-heading, #{$primaryHeaderColour});
+    color: var(--color-heading, #{variables.$primaryHeaderColour});
 }
 
 h1,
@@ -218,14 +224,15 @@ section {
     margin-bottom: 1.5rem;
 }
 
-.eyebrow {
+.eyebrow,
+.hero__eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     padding: 0.35rem 0.85rem;
     border-radius: 999px;
     background: var(--hero-badge-bg, rgba(56, 189, 248, 0.15));
-    color: var(--hero-badge-text, #{$primaryHighlightColour});
+    color: var(--hero-badge-text, #{variables.$primaryHighlightColour});
     font-size: 0.85rem;
     font-weight: 600;
     text-transform: uppercase;
@@ -233,25 +240,25 @@ section {
 }
 
 .surface-card {
-    background: var(--surface, #{$color-surface});
-    border: 1px solid var(--border-subtle, #{$border-glass});
-    border-radius: $radius-lg;
+    background: var(--surface, #{variables.$color-surface});
+    border: 1px solid var(--border-subtle, #{variables.$border-glass});
+    border-radius: variables.$radius-lg;
     padding: clamp(2.2rem, 6vw, 3.5rem);
-    box-shadow: var(--shadow-soft, #{$shadow-soft});
+    box-shadow: var(--shadow-soft, #{variables.$shadow-soft});
     backdrop-filter: blur(22px);
 }
 
 .surface-card--compact {
-    border-radius: $radius-md;
+    border-radius: variables.$radius-md;
     padding: clamp(1.5rem, 5vw, 2rem);
 }
 
 .glass-panel {
     background: var(--surface-elevated, rgba(15, 23, 42, 0.65));
     border: 1px solid var(--border-strong, rgba(148, 163, 184, 0.12));
-    border-radius: $radius-lg;
+    border-radius: variables.$radius-lg;
     backdrop-filter: blur(24px);
-    box-shadow: var(--shadow-soft, #{$shadow-soft});
+    box-shadow: var(--shadow-soft, #{variables.$shadow-soft});
 }
 
 .button {
@@ -288,24 +295,24 @@ section {
 
 .button:focus-visible {
     outline: 2px solid
-        var(--accent-hover, #{lighten($primaryHighlightColour, 10%)});
+        var(--accent-hover, #{color.adjust(variables.$primaryHighlightColour, $lightness: 10%, $space: hsl)});
 }
 
 .button--ghost {
     background: transparent;
-    color: var(--button-text-ghost, #{$primaryHeaderColour});
+    color: var(--button-text-ghost, #{variables.$primaryHeaderColour});
     border: 1px solid var(--border-strong, rgba(148, 163, 184, 0.4));
     box-shadow: none;
 }
 
 .button--ghost:hover {
-    border-color: var(--accent-hover, #{lighten($primaryHighlightColour, 10%)});
-    color: var(--accent-hover, #{lighten($primaryHighlightColour, 10%)});
+    border-color: var(--accent-hover, #{color.adjust(variables.$primaryHighlightColour, $lightness: 10%, $space: hsl)});
+    color: var(--accent-hover, #{color.adjust(variables.$primaryHighlightColour, $lightness: 10%, $space: hsl)});
 }
 
 .button--text {
     background: none;
-    color: var(--accent-hover, #{lighten($primaryHighlightColour, 10%)});
+    color: var(--accent-hover, #{color.adjust(variables.$primaryHighlightColour, $lightness: 10%, $space: hsl)});
     box-shadow: none;
     padding: 0.15rem 0;
 }
@@ -317,7 +324,7 @@ section {
 img {
     display: block;
     max-width: 100%;
-    border-radius: $radius-md;
+    border-radius: variables.$radius-md;
 }
 
 figure {
@@ -330,7 +337,7 @@ blockquote {
     margin: 2rem 0;
     font-style: italic;
     background: var(--blockquote-bg, rgba(15, 23, 42, 0.35));
-    border-radius: 0 $radius-md $radius-md 0;
+    border-radius: 0 variables.$radius-md variables.$radius-md 0;
 }
 
 blockquote p {
@@ -347,7 +354,7 @@ hr {
 .highlight {
     overflow: auto;
     background: var(--highlight-bg, rgba(15, 23, 42, 0.65));
-    border-radius: $radius-md;
+    border-radius: variables.$radius-md;
     border: 1px solid var(--highlight-border, rgba(148, 163, 184, 0.2));
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
 }
@@ -382,7 +389,7 @@ code {
 .outdated {
     background: var(--outdated-bg, rgba(252, 165, 165, 0.18));
     border: 1px solid var(--outdated-border, rgba(248, 113, 113, 0.35));
-    border-radius: $radius-md;
+    border-radius: variables.$radius-md;
     font-weight: 600;
     padding: 1rem 1.5rem;
     font-style: italic;
@@ -397,7 +404,7 @@ code {
     border: transparent;
     background-color: transparent;
     cursor: pointer;
-    color: var(--accent, #{$primaryHighlightColour});
+    color: var(--accent, #{variables.$primaryHighlightColour});
 }
 
 .copy.code {
@@ -429,11 +436,11 @@ code {
 
 .post-card {
     position: relative;
-    background: var(--surface, #{$color-surface});
-    border-radius: $radius-lg;
+    background: var(--surface, #{variables.$color-surface});
+    border-radius: variables.$radius-lg;
     padding: clamp(1.8rem, 5vw, 2.6rem);
     border: 1px solid var(--card-border, rgba(255, 255, 255, 0.06));
-    box-shadow: var(--shadow-soft, #{$shadow-soft});
+    box-shadow: var(--shadow-soft, #{variables.$shadow-soft});
     display: flex;
     flex-direction: column;
     gap: 1.2rem;
@@ -466,7 +473,7 @@ code {
 .post-card:hover {
     transform: translateY(-6px);
     border-color: var(--card-border-hover, rgba(56, 189, 248, 0.35));
-    box-shadow: var(--shadow-sharp, #{$shadow-sharp});
+    box-shadow: var(--shadow-sharp, #{variables.$shadow-sharp});
 }
 
 .post-card:hover:before {
@@ -499,7 +506,7 @@ code {
 }
 
 .post-card__cta {
-    color: var(--accent-hover, #{lighten($primaryHighlightColour, 12%)});
+    color: var(--accent-hover, #{color.adjust(variables.$primaryHighlightColour, $lightness: 12%, $space: hsl)});
     font-weight: 600;
     display: inline-flex;
     align-items: center;
@@ -545,11 +552,11 @@ code {
 .pagination a:hover {
     border-color: var(
         --pagination-border-hover,
-        #{lighten($primaryHighlightColour, 15%)}
+        #{color.adjust(variables.$primaryHighlightColour, $lightness: 15%, $space: hsl)}
     );
     color: var(
         --pagination-text-hover,
-        #{lighten($primaryHighlightColour, 12%)}
+        #{color.adjust(variables.$primaryHighlightColour, $lightness: 12%, $space: hsl)}
     );
 }
 
@@ -626,8 +633,8 @@ code {
 }
 
 .tags a:hover {
-    border-color: var(--accent-hover, #{lighten($primaryHighlightColour, 10%)});
-    color: var(--accent-hover, #{lighten($primaryHighlightColour, 10%)});
+    border-color: var(--accent-hover, #{color.adjust(variables.$primaryHighlightColour, $lightness: 10%, $space: hsl)});
+    color: var(--accent-hover, #{color.adjust(variables.$primaryHighlightColour, $lightness: 10%, $space: hsl)});
 }
 
 .article-surface {
@@ -647,7 +654,7 @@ footer p {
     color: var(--footer-text, rgba(148, 163, 184, 0.9));
 }
 
-@media (max-width: $normal) {
+@media (max-width: variables.$normal) {
     .section-heading {
         flex-direction: column;
         align-items: flex-start;
@@ -662,7 +669,7 @@ footer p {
     }
 }
 
-@media (max-width: $small) {
+@media (max-width: variables.$small) {
     body {
         font-size: 1rem;
     }
@@ -686,7 +693,7 @@ footer p {
     }
 }
 
-@media (max-width: $xsmall) {
+@media (max-width: variables.$xsmall) {
     h1 {
         font-size: clamp(2.3rem, 8vw, 2.7rem);
     }

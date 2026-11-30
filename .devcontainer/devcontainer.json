@@ -5,11 +5,11 @@
         4014
     ],
     "remoteUser": "vscode",
-    "postCreateCommand": "npm install",
+    "postCreateCommand": "npm install && bash .devcontainer/install-dart-sass.sh",
     "features": {
         "ghcr.io/devcontainers/features/github-cli:1": {},
         "ghcr.io/devcontainers/features/hugo:1": {
-            "extended": true
+            "version": "0.170.1"
         },
         "ghcr.io/devcontainers/features/node:1": {},
         "ghcr.io/devcontainers/features/go:1": {}

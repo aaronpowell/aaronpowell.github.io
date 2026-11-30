@@ -1,4 +1,6 @@
-@import "./_variables.scss";
+@use "sass:color";
+
+@use "_variables.scss";
 
 .site-header {
     position: sticky;
@@ -8,7 +10,7 @@
     padding: clamp(1rem, 2vw, 1.5rem) 0;
     background: var(--nav-background, rgba(10, 19, 36, 0.82));
     backdrop-filter: blur(22px);
-    border-bottom: 1px solid var(--nav-border, $border-glass);
+    border-bottom: 1px solid var(--nav-border, variables.$border-glass);
     box-shadow: var(--shadow-soft, 0 20px 40px -30px rgba(15, 23, 42, 0.7));
     transition: background 0.3s ease, border-color 0.3s ease,
         box-shadow 0.3s ease;
@@ -33,7 +35,7 @@
     align-items: center;
     flex-shrink: 0;
     gap: 0.85rem;
-    color: var(--color-heading, #{$primaryHeaderColour});
+    color: var(--color-heading, #{variables.$primaryHeaderColour});
     font-weight: 700;
     letter-spacing: -0.02em;
     text-decoration: none;
@@ -62,13 +64,13 @@
     border-radius: 14px;
     border: 1px solid var(--nav-toggle-border, rgba(148, 163, 184, 0.35));
     background: var(--nav-toggle-bg, rgba(15, 23, 42, 0.65));
-    color: var(--nav-toggle-icon, #{$primaryHeaderColour});
+    color: var(--nav-toggle-icon, #{variables.$primaryHeaderColour});
     transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .nav__toggle:hover {
-    border-color: var(--accent-hover, #{lighten($primaryHighlightColour, 10%)});
-    color: var(--accent-hover, #{lighten($primaryHighlightColour, 10%)});
+    border-color: var(--accent-hover, #{color.adjust(variables.$primaryHighlightColour, $lightness: 10%, $space: hsl)});
+    color: var(--accent-hover, #{color.adjust(variables.$primaryHighlightColour, $lightness: 10%, $space: hsl)});
 }
 
 .nav__toggle-line,
@@ -184,7 +186,7 @@
     max-height: 36rem;
     overflow-y: auto;
     border: 1px solid var(--nav-menu-border, rgba(148, 163, 184, 0.2));
-    border-radius: $radius-lg;
+    border-radius: variables.$radius-lg;
     background: var(--nav-menu-bg, rgba(10, 19, 36, 0.96));
     box-shadow: var(--shadow-soft, 0 20px 40px -30px rgba(15, 23, 42, 0.7));
 }
@@ -198,7 +200,7 @@
     flex-direction: column;
     gap: 0.25rem;
     padding: 0.85rem 1rem;
-    color: var(--color-text-primary, #{$primaryTextColour});
+    color: var(--color-text-primary, #{variables.$primaryTextColour});
 }
 
 .nav__search-result + .nav__search-result {
@@ -237,14 +239,14 @@
     overflow-y: auto;
     padding: 1rem;
     border: 1px solid var(--nav-menu-border, rgba(148, 163, 184, 0.2));
-    border-radius: $radius-lg;
+    border-radius: variables.$radius-lg;
     background: var(--nav-menu-bg, rgba(10, 19, 36, 0.96));
     box-shadow: var(--shadow-soft, 0 20px 40px -30px rgba(15, 23, 42, 0.7));
 }
 
 .nav__search .pagefind-ui__result-link,
 .nav__search .pagefind-ui__result-excerpt {
-    color: var(--color-text-primary, #{$primaryTextColour});
+    color: var(--color-text-primary, #{variables.$primaryTextColour});
 }
 
 .nav__link {
@@ -282,7 +284,7 @@
 }
 
 .nav__link--active {
-    color: var(--nav-link-active, #{lighten($primaryHighlightColour, 15%)});
+    color: var(--nav-link-active, #{color.adjust(variables.$primaryHighlightColour, $lightness: 15%, $space: hsl)});
 }
 
 .nav__link--active::after {
@@ -312,8 +314,8 @@
 
 .nav__theme-toggle:hover,
 .nav__theme-toggle:focus-visible {
-    border-color: var(--accent-hover, #{lighten($primaryHighlightColour, 12%)});
-    color: var(--accent-hover, #{lighten($primaryHighlightColour, 12%)});
+    border-color: var(--accent-hover, #{color.adjust(variables.$primaryHighlightColour, $lightness: 12%, $space: hsl)});
+    color: var(--accent-hover, #{color.adjust(variables.$primaryHighlightColour, $lightness: 12%, $space: hsl)});
     outline: none;
 }
 
@@ -361,14 +363,14 @@
 
 .nav__font-picker-select:hover,
 .nav__font-picker-select:focus-visible {
-    border-color: var(--accent-hover, #{lighten($primaryHighlightColour, 12%)});
-    color: var(--accent-hover, #{lighten($primaryHighlightColour, 12%)});
+    border-color: var(--accent-hover, #{color.adjust(variables.$primaryHighlightColour, $lightness: 12%, $space: hsl)});
+    color: var(--accent-hover, #{color.adjust(variables.$primaryHighlightColour, $lightness: 12%, $space: hsl)});
     outline: none;
 }
 
 .nav__font-picker-select option {
     background: var(--surface-solid, #16213f);
-    color: var(--color-text-primary, #{$primaryTextColour});
+    color: var(--color-text-primary, #{variables.$primaryTextColour});
 }
 
 @media (max-width: 1400px) {
@@ -384,7 +386,7 @@
         padding: clamp(1.25rem, 6vw, 1.85rem);
         background: var(--nav-menu-bg, rgba(10, 19, 36, 0.92));
         border: 1px solid var(--nav-menu-border, rgba(148, 163, 184, 0.2));
-        border-radius: $radius-lg;
+        border-radius: variables.$radius-lg;
         box-shadow: var(--shadow-soft, 0 20px 40px -30px rgba(15, 23, 42, 0.7));
         display: none;
         flex-direction: column;
@@ -442,7 +444,7 @@
     }
 }
 
-@media (max-width: $small) {
+@media (max-width: variables.$small) {
     .nav__brand img {
         width: 40px;
         height: 40px;
