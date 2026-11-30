@@ -61,7 +61,7 @@ Having that research live in a separate session from the upgrade PR was really u
 
 The first pass did the obvious thing: build and test everything on both `net10.0` and `net11.0`. Then a note on the PR pointed out the problem - with 80 test projects, two operating systems and two target frameworks, that's a 320-job matrix, and GitHub Actions caps a matrix at 256 jobs. I'd always wondered if there was a limit...
 
-This was a place where I didn't want the agent to just find a clever way to cram more jobs in (we'd already had a heap of pain in [how we manage such a large/complex test matrix]({{< ref "post/2026-06-18-distributed-test-runs-aspire.md" >}})). We'd supported multiple TFMs before, with .NET 8 and 9, and we didn't run the full test suite on every framework back then either. So I asked it to go back through the history and check how we'd done it.
+This was a place where I didn't want the agent to just find a clever way to cram more jobs in (we'd already had a heap of pain in [how we manage such a large/complex test matrix]({{< ref "posts/2026-06-18-distributed-test-runs-aspire.md" >}})). We'd supported multiple TFMs before, with .NET 8 and 9, and we didn't run the full test suite on every framework back then either. So I asked it to go back through the history and check how we'd done it.
 
 The approach we landed on mirrors that: the source packages target both `net10.0` and `net11.0`, and CI builds and packages both, but the integration test matrix runs on the default `net10.0` target across Ubuntu and Windows - 80 projects × 2 OSes = 160 jobs. To be clear about what that means, we are _not_ running the full runtime test suite on .NET 11 in CI. That's a deliberate tradeoff, and it's the same one we made previously.
 
