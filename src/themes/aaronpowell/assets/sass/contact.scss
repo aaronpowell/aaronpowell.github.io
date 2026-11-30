@@ -1,3 +1,5 @@
+@use "sass:color";
+
 #contact {
     fieldset {
         border: none;
@@ -12,13 +14,13 @@
             width: 100%;
 
             &:required {
-                border: 1px sold lighten(#f00, 30%);
+                border: 1px sold color.adjust(#f00, $lightness: 30%, $space: hsl);
                 padding: 5px;
                 border-radius: 5px;
             }
 
             &:valid {
-                border: 1px sold lighten(#0f0, 30%);
+                border: 1px sold color.adjust(#0f0, $lightness: 30%, $space: hsl);
                 padding: 5px;
                 border-radius: 5px;
             }

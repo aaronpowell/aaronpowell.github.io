@@ -1,12 +1,14 @@
-@import "./_variables.scss";
-@import "./rotate.scss";
-@import "./animations.scss";
+@use "sass:color";
+
+@use "_variables.scss";
+@use "rotate.scss";
+@use "animations.scss";
 
 .hero {
     position: relative;
     padding: clamp(4.5rem, 7vw, 7.5rem) 0 clamp(5rem, 9vw, 8.5rem);
     overflow: hidden;
-    color: var(--color-heading, #{$primaryHeaderColour});
+    color: var(--color-heading, #{variables.$primaryHeaderColour});
 }
 
 .hero::before {
@@ -57,9 +59,8 @@
 }
 
 .hero__eyebrow {
-    @extend .eyebrow;
     background: var(--hero-badge-bg, rgba(56, 189, 248, 0.2));
-    color: var(--hero-badge-text, #{lighten($primaryHighlightColour, 10%)});
+    color: var(--hero-badge-text, #{color.adjust(variables.$primaryHighlightColour, $lightness: 10%, $space: hsl)});
 }
 
 .hero__heading {
@@ -73,7 +74,7 @@
     padding: 0.25rem 0.75rem;
     border-radius: 999px;
     background: var(--hero-highlight-bg, rgba(56, 189, 248, 0.18));
-    color: var(--hero-highlight-text, #{lighten($primaryHighlightColour, 15%)});
+    color: var(--hero-highlight-text, #{color.adjust(variables.$primaryHighlightColour, $lightness: 15%, $space: hsl)});
     font-weight: 600;
 }
 
@@ -82,7 +83,7 @@
     display: inline-grid;
     margin-left: 0.35rem;
     font-weight: 700;
-    color: var(--accent-hover, #{lighten($primaryHighlightColour, 12%)});
+    color: var(--accent-hover, #{color.adjust(variables.$primaryHighlightColour, $lightness: 12%, $space: hsl)});
 }
 
 .hero__description {
@@ -104,7 +105,7 @@
     flex-direction: column;
     gap: 0.4rem;
     padding: clamp(1.8rem, 4vw, 2.6rem);
-    border-radius: $radius-lg;
+    border-radius: variables.$radius-lg;
     background: var(--hero-stat-bg, rgba(15, 23, 42, 0.48));
     border: 1px solid var(--hero-stat-border, rgba(148, 163, 184, 0.16));
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03),
@@ -131,7 +132,7 @@
     align-self: flex-start;
 }
 
-@media (max-width: $normal) {
+@media (max-width: variables.$normal) {
     .hero__content {
         grid-template-columns: 1fr;
         text-align: center;
@@ -155,7 +156,7 @@
     }
 }
 
-@media (max-width: $small) {
+@media (max-width: variables.$small) {
     .hero {
         padding: clamp(3.5rem, 12vw, 5rem) 0 clamp(4rem, 12vw, 6rem);
     }
