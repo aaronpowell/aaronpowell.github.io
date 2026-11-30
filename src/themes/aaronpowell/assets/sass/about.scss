@@ -1,4 +1,4 @@
-@import "./_variables.scss";
+@use "_variables.scss";
 
 #about {
     display: grid;
@@ -30,13 +30,13 @@
     }
 }
 
-@media (max-width: $xsmall) {
+@media (max-width: variables.$xsmall) {
     #about {
         display: block;
     }
 }
 
-@media (max-width: $small) {
+@media (max-width: variables.$small) {
     #about {
         grid-template-columns: 10px 1fr 1fr 10px;
     }

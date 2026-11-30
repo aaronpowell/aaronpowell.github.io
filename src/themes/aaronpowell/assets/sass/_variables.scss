@@ -1,3 +1,6 @@
+@use "sass:map";
+@use "sass:color";
+
 $xsmall: 576px;
 $small: 768px;
 $normal: 992px;
@@ -44,7 +47,7 @@ $themes: (
         color-selection: rgba(37, 99, 235, 0.25),
         accent: $light-accent,
         accent-strong: $light-accent-strong,
-        accent-hover: darken($light-accent, 12%),
+        accent-hover: color.adjust($light-accent, $lightness: -12%, $space: hsl),
         accent-gradient-start: rgba(37, 99, 235, 0.92),
         accent-gradient-end: rgba(29, 78, 216, 0.95),
         accent-gradient-soft-start: rgba(37, 99, 235, 0.18),
@@ -115,12 +118,12 @@ $themes: (
         color-text-muted: rgba(148, 163, 184, 0.85),
         color-heading: #f8fafc,
         color-link: #f8fafc,
-        color-link-hover: lighten($dark-accent, 12%),
+        color-link-hover: color.adjust($dark-accent, $lightness: 12%, $space: hsl),
         color-link-shadow: rgba(56, 189, 248, 0.55),
         color-selection: rgba(56, 189, 248, 0.45),
         accent: $dark-accent,
         accent-strong: $dark-accent-strong,
-        accent-hover: lighten($dark-accent, 12%),
+        accent-hover: color.adjust($dark-accent, $lightness: 12%, $space: hsl),
         accent-gradient-start: rgba(59, 130, 246, 0.85),
         accent-gradient-end: rgba(14, 165, 233, 0.9),
         accent-gradient-soft-start: rgba(59, 130, 246, 0.25),
@@ -141,17 +144,17 @@ $themes: (
         nav-toggle-border: rgba(148, 163, 184, 0.35),
         nav-toggle-icon: #f8fafc,
         nav-link: rgba(226, 232, 240, 0.85),
-        nav-link-active: lighten($dark-accent, 15%),
+        nav-link-active: color.adjust($dark-accent, $lightness: 15%, $space: hsl),
         nav-menu-bg: rgba(10, 19, 36, 0.92),
         nav-menu-border: rgba(148, 163, 184, 0.2),
         hero-overlay: rgba(15, 23, 42, 0.65),
         hero-highlight-bg: rgba(56, 189, 248, 0.18),
-        hero-highlight-text: lighten($dark-accent, 15%),
+        hero-highlight-text: color.adjust($dark-accent, $lightness: 15%, $space: hsl),
         hero-stat-bg: rgba(15, 23, 42, 0.48),
         hero-stat-border: rgba(148, 163, 184, 0.16),
         hero-stat-text: rgba(226, 232, 240, 0.85),
         hero-badge-bg: rgba(56, 189, 248, 0.2),
-        hero-badge-text: lighten($dark-accent, 10%),
+        hero-badge-text: color.adjust($dark-accent, $lightness: 10%, $space: hsl),
         button-text: #0f172a,
         button-text-ghost: #f8fafc,
         button-shadow: 0 18px 40px -18px rgba(14, 165, 233, 0.7),
@@ -168,9 +171,9 @@ $themes: (
         outdated-border: rgba(248, 113, 113, 0.35),
         outdated-text: rgba(254, 226, 226, 0.9),
         pagination-border: rgba(148, 163, 184, 0.35),
-        pagination-border-hover: lighten($dark-accent, 15%),
+        pagination-border-hover: color.adjust($dark-accent, $lightness: 15%, $space: hsl),
         pagination-text: rgba(226, 232, 240, 0.85),
-        pagination-text-hover: lighten($dark-accent, 12%),
+        pagination-text-hover: color.adjust($dark-accent, $lightness: 12%, $space: hsl),
         tag-bg: rgba(15, 23, 42, 0.55),
         tag-border: rgba(148, 163, 184, 0.25),
         tag-text: rgba(226, 232, 240, 0.85),
@@ -181,8 +184,8 @@ $themes: (
 );
 
 @mixin set-theme($name) {
-    $theme: map-get($themes, $name);
-    color-scheme: map-get($theme, scheme);
+    $theme: map.get($themes, $name);
+    color-scheme: map.get($theme, scheme);
 
     @each $key, $value in $theme {
         @if $key != scheme {
