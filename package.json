@@ -11,7 +11,8 @@
     },
     "scripts": {
         "compress:images": "node scripts/compress-images.js --input src/static/images",
-        "compress:output": "node scripts/compress-images.js --input .output"
+        "compress:output": "node scripts/compress-images.js --input .output",
+        "test": "node --test tests/webmcp.test.mjs"
     },
     "repository": {
         "type": "git",

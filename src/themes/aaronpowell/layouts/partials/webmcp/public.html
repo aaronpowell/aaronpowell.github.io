@@ -1,0 +1,11 @@
+{{- /*
+  Shared publication rules for WebMCP. Returns true only for content that is
+  published publicly, even when a preview build includes drafts or future posts.
+*/ -}}
+{{- $public := true -}}
+{{- if .Draft }}{{ $public = false }}{{ end -}}
+{{- if and (not .Date.IsZero) (.Date.After now) }}{{ $public = false }}{{ end -}}
+{{- if and (not .ExpiryDate.IsZero) (.ExpiryDate.Before now) }}{{ $public = false }}{{ end -}}
+{{- if or .Params.noindex .Params.robotsNoIndex }}{{ $public = false }}{{ end -}}
+{{- if eq .Kind "404" }}{{ $public = false }}{{ end -}}
+{{- return $public -}}

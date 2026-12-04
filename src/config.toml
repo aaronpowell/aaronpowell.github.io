@@ -7,8 +7,15 @@ canonifyURLS = true
 enableGitInfo = true
 enableEmoji = true
 
+[outputFormats.webmcp]
+  mediaType = "application/json"
+  baseName = "index"
+  path = "webmcp"
+  isPlainText = true
+  notAlternative = true
+
 [outputs]
-home = [ "HTML", "RSS", "JSON"]
+home = [ "HTML", "RSS", "JSON", "webmcp"]
 section = [ "HTML", "RSS" ]
 taxonomy = [ "HTML" ]
 term = [ "HTML" ]
