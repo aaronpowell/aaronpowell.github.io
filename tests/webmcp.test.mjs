@@ -25,6 +25,11 @@ const catalog = {
         { date: "2025-01-01", name: "Past talk", event: "Conf A", link: "" },
         { date: "2030-01-01", name: "Future talk", event: "Conf B", link: "" },
     ],
+    social: [
+        { name: "GitHub", platform: "github", url: "https://github.com/aaronpowell" },
+        { name: "LinkedIn", platform: "linkedin", url: "https://www.linkedin.com/in/powell-aaron/" },
+    ],
+    bio: { name: "Aaron Powell", pronouns: "he/him", short: "Short bio.", long: "Long bio." },
 };
 
 function tools(deps = {}) {
@@ -99,6 +104,23 @@ test("list-speaking-engagements splits upcoming and past", async () => {
     const t = tools({ now: () => new Date("2026-01-01T00:00:00Z") })["list-speaking-engagements"];
     assert.deepEqual((await run(t, { when: "upcoming" })).items.map((i) => i.name), ["Future talk"]);
     assert.deepEqual((await run(t, { when: "past" })).items.map((i) => i.name), ["Past talk"]);
+});
+
+test("get-social-links filters by platform and reports unknown platforms", async () => {
+    const t = tools()["get-social-links"];
+    assert.equal((await run(t, {})).count, 2);
+    assert.deepEqual((await run(t, { platform: "GitHub" })).items.map((i) => i.url), ["https://github.com/aaronpowell"]);
+    assert.equal((await run(t, { platform: "myspace" })).error.code, "unknown_platform");
+});
+
+test("get-presenter-bio returns the requested bio length", async () => {
+    const t = tools()["get-presenter-bio"];
+    const short = await run(t, { length: "short" });
+    assert.equal(short.short, "Short bio.");
+    assert.equal(short.long, undefined);
+    assert.equal(short.pronouns, "he/him");
+    const both = await run(t, {});
+    assert.deepEqual([both.short, both.long], ["Short bio.", "Long bio."]);
 });
 
 test("tools rethrow cancellation instead of returning an error payload", async () => {

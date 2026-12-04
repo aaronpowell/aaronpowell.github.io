@@ -11,12 +11,12 @@
         {{ with .Site.Params.speaking }}
         <div class="bio">
             <div>
-                <img src="{{ .bio.avatar }}" alt="Aaron Powell headshot" />
+                <img src="{{ .bio.avatar }}" alt="{{ .bio.name }} headshot" />
             </div>
             <div>
-                <h3>Aaron Powell (he/him)</h3>
+                <h3>{{ .bio.name }}{{ with .bio.pronouns }} ({{ . }}){{ end }}</h3>
                 <p>
-                    Web Developer, Open Source Tinkerer, Lover of Crazy Ideas.
+                    {{ .bio.tagline }}
                 </p>
                 <p>
                     {{ range .bio.socialIcon }}

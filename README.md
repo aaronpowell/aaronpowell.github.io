@@ -95,7 +95,7 @@ The site exposes read-only [WebMCP](https://webmachinelearning.github.io/webmcp/
 
 - Hugo generates a public catalog at `/webmcp/index.json` from [`src/layouts/index.webmcp.json`](src/layouts/index.webmcp.json). Drafts, future, expired, `noindex` and hidden posts are excluded by [`partials/webmcp/public.html`](src/themes/aaronpowell/layouts/partials/webmcp/public.html), including in preview builds. Everything in the catalog is public.
 - [`partials/webmcp/bootstrap.html`](src/themes/aaronpowell/layouts/partials/webmcp/bootstrap.html) feature-detects the API and lazily imports [`assets/js/webmcp.mjs`](src/themes/aaronpowell/assets/js/webmcp.mjs).
-- Tools: `search-posts` (Pagefind, with a catalog keyword fallback under `hugo server`), `list-posts`, `list-tags`, `list-series`, `get-current-page`, `list-talks` and `list-speaking-engagements`. Responses are JSON, capped at 4000 characters, and paginate with `hasMore`/`nextOffset`.
+- Tools: `search-posts` (Pagefind, with a catalog keyword fallback under `hugo server`), `list-posts`, `list-tags`, `list-series`, `get-current-page`, `list-talks`, `list-speaking-engagements`, `get-social-links` and `get-presenter-bio`. Responses are JSON, capped at 4000 characters, and paginate with `hasMore`/`nextOffset`.
 
 To try it, enable `chrome://flags/#enable-webmcp-testing` (or `edge://flags/#enable-webmcp-testing`), open a post and inspect the registered tools in DevTools. Registration errors are logged to the console as `WebMCP registration failed`.
 

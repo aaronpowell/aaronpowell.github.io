@@ -63,6 +63,9 @@
     ]
 
     [params.speaking.bio]
+    name     = "Aaron Powell"
+    pronouns = "he/him"
+    tagline  = "Web Developer, Open Source Tinkerer, Lover of Crazy Ideas."
     short   = "Aaron is a Developer Advocate at Microsoft with a passion for JavaScript, .NET, whacky ideas and running long distances."
     long    = "Aaron is a Developer Advocate at Microsoft with nearly 20 years of experience in web and .NET development. Passionate about open source, he actively contributes to projects like the .NET Aspire Community Toolkit. In that time, Aaron has watched the evolution of web technologies—from the browser wars to modern JavaScript frameworks—while tinkering with creative ideas like implementing numbers in .NET, creating IoC in JavaScript, and coding tic-tac-toe using git commits. When he's not at his keyboard, Aaron can be found on running Strava, chasing his next PR, or 'improving' his smart home, much to his wifes reluctance."
     avatar  = "/images/logo.png"

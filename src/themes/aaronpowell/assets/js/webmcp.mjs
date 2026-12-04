@@ -259,6 +259,8 @@ export function prepareCatalog(raw, base) {
         series,
         talks: (raw.talks ?? []).map((talk) => ({ ...talk, tags: talk.tags ?? [], path: normalizePath(talk.url, base) })),
         engagements: [...(raw.engagements ?? [])].sort((a, b) => b.date.localeCompare(a.date)),
+        social: raw.social ?? [],
+        bio: raw.bio ?? null,
     };
 }
 
@@ -615,6 +617,46 @@ export function createTools(options = {}, deps = {}) {
                     engagements = [...engagements].reverse();
                 }
                 return paginate(engagements, input, ({ date, name, event, link }) => ({ date, name, event, link }), { meta: { today } });
+            }
+        ),
+        tool(
+            "get-social-links",
+            "Get Aaron Powell's official social media and profile links (e.g. GitHub, LinkedIn, Bluesky, Mastodon, YouTube).",
+            {
+                platform: { type: "string", maxLength: 50, description: 'Optional platform filter, e.g. "github" or "linkedin".' },
+            },
+            [],
+            async (input, signal) => {
+                const data = await catalog(signal);
+                const platform = input.platform?.toLowerCase();
+                const links = data.social.filter((link) => !platform || link.platform.toLowerCase() === platform || link.name.toLowerCase().includes(platform));
+                if (platform && !links.length) {
+                    throw new ToolError("unknown_platform", `No social link for "${input.platform}". Available: ${data.social.map((l) => l.platform).join(", ")}.`);
+                }
+                return JSON.stringify({ ok: true, count: links.length, items: links });
+            }
+        ),
+        tool(
+            "get-presenter-bio",
+            "Get Aaron Powell's presenter bio for event organisers: name, pronouns, tagline, short and/or long bio, headshot URLs and speaking page.",
+            {
+                length: { type: "string", enum: ["short", "long", "both"], default: "both", description: "Which bio text to include." },
+            },
+            [],
+            async (input, signal) => {
+                const data = await catalog(signal);
+                if (!data.bio) {
+                    throw new ToolError("bio_unavailable", "No presenter bio is published on this site.");
+                }
+                const { short, long, ...rest } = data.bio;
+                const bio = { ok: true, ...rest };
+                if (input.length !== "long") {
+                    bio.short = short;
+                }
+                if (input.length !== "short") {
+                    bio.long = long;
+                }
+                return JSON.stringify(bio);
             }
         ),
     ];
