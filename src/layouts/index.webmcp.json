@@ -1,0 +1,83 @@
+{{- /*
+  Public metadata catalog consumed by the WebMCP tools (/webmcp/index.json).
+  Every record emitted here is public; never add private material.
+*/ -}}
+{{- $posts := slice -}}
+{{- $tags := dict -}}
+{{- range where site.RegularPages "Section" "posts" -}}
+{{- if and (partial "webmcp/public.html" .) (ne .Params.hidden true) -}}
+{{- $description := .Description | default .Summary | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace | truncate 300 -}}
+{{- $date := .Date.Format "2006-01-02" -}}
+{{- $postTags := slice -}}
+{{- range .Params.tags -}}
+{{- $name := string . -}}
+{{- $slug := urlize $name -}}
+{{- $postTags = $postTags | append $name -}}
+{{- $existing := index $tags $slug -}}
+{{- if $existing -}}
+{{- $first := cond (lt $date $existing.first) $date $existing.first -}}
+{{- $latest := cond (gt $date $existing.latest) $date $existing.latest -}}
+{{- $tags = merge $tags (dict $slug (merge $existing (dict "count" (add $existing.count 1) "first" $first "latest" $latest))) -}}
+{{- else -}}
+{{- $tags = merge $tags (dict $slug (dict "name" $name "url" (printf "/tags/%s/" $slug | absURL) "count" 1 "first" $date "latest" $date)) -}}
+{{- end -}}
+{{- end -}}
+{{- $record := dict "url" .Permalink "title" .Title "date" $date "description" $description "tags" $postTags "readingTime" .ReadingTime -}}
+{{- with .Params.series -}}
+{{- $record = merge $record (dict "series" (string .)) -}}
+{{- end -}}
+{{- with .Params.series_title -}}
+{{- $record = merge $record (dict "seriesTitle" (string .)) -}}
+{{- end -}}
+{{- $posts = $posts | append $record -}}
+{{- end -}}
+{{- end -}}
+
+{{- $tagList := slice -}}
+{{- range $tags }}{{ $tagList = $tagList | append . }}{{ end -}}
+
+{{- $talks := slice -}}
+{{- range where site.RegularPages "Section" "talks" -}}
+{{- if partial "webmcp/public.html" . -}}
+{{- $abstract := .Params.abstract | default "" | markdownify | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace | truncate 400 -}}
+{{- $talkTags := slice -}}
+{{- range .Params.tags }}{{ $talkTags = $talkTags | append (string .) }}{{ end -}}
+{{- $record := dict "url" .Permalink "title" .Title "abstract" $abstract "tags" $talkTags -}}
+{{- with .Params.duration }}{{ $record = merge $record (dict "duration" (string .)) }}{{ end -}}
+{{- with .Params.audience }}{{ $record = merge $record (dict "audience" .) }}{{ end -}}
+{{- $talks = $talks | append $record -}}
+{{- end -}}
+{{- end -}}
+
+{{- $engagements := slice -}}
+{{- with site.Params.speaking -}}
+{{- range .talks -}}
+{{- $engagements = $engagements | append (dict "date" (time.Format "2006-01-02" .date) "name" .name "event" .event "link" .link) -}}
+{{- end -}}
+{{- end -}}
+
+{{- /* Social links: speaker bio list first, then any extra footer links, de-duplicated by URL. */ -}}
+{{- $social := slice -}}
+{{- $seen := dict -}}
+{{- $icons := slice -}}
+{{- with site.Params.speaking.bio.socialIcon }}{{ $icons = $icons | append . }}{{ end -}}
+{{- with site.Params.footer.socialIcon }}{{ $icons = $icons | append . }}{{ end -}}
+{{- range $icons -}}
+{{- $key := .url | lower | strings.TrimSuffix "/" -}}
+{{- if not (index $seen $key) -}}
+{{- $seen = merge $seen (dict $key true) -}}
+{{- $social = $social | append (dict "name" .title "platform" (strings.TrimPrefix "fa-" .icon) "url" .url) -}}
+{{- end -}}
+{{- end -}}
+
+{{- $bio := dict -}}
+{{- with site.Params.speaking.bio -}}
+{{- $bio = dict "name" .name "pronouns" .pronouns "tagline" .tagline "short" (.short | markdownify | plainify | htmlUnescape | strings.TrimSpace) "long" (.long | markdownify | plainify | htmlUnescape | strings.TrimSpace) -}}
+{{- with .avatar }}{{ $bio = merge $bio (dict "avatar" (absURL .)) }}{{ end -}}
+{{- with .gravatar -}}
+{{- $bio = merge $bio (dict "headshots" (dict "small" (printf "https://www.gravatar.com/avatar/%s?s=200" .) "medium" (printf "https://www.gravatar.com/avatar/%s?s=500" .) "full" (printf "https://www.gravatar.com/avatar/%s?s=2048" .))) -}}
+{{- end -}}
+{{- with site.GetPage "/talks" }}{{ $bio = merge $bio (dict "speakingPage" .Permalink) }}{{ end -}}
+{{- end -}}
+
+{{- dict "version" 1 "site" (dict "title" site.Title "url" site.Home.Permalink) "posts" $posts "tags" $tagList "talks" $talks "engagements" $engagements "social" $social "bio" $bio | jsonify -}}

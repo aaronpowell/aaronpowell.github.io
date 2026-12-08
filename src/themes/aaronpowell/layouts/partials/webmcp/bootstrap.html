@@ -1,0 +1,27 @@
+{{- /*
+  Feature-detected WebMCP bootstrap. Browsers without document.modelContext
+  never download the tool module, the catalog or Pagefind through this script.
+*/ -}}
+{{- if partial "webmcp/public.html" . -}}
+{{- $catalog := "" -}}
+{{- with site.Home.OutputFormats.Get "webmcp" }}{{ $catalog = .RelPermalink }}{{ end -}}
+{{- if $catalog -}}
+{{- $webmcp := resources.Get "js/webmcp.mjs" | js.Build (dict "targetPath" "js/webmcp.js" "format" "esm" "minify" true) | fingerprint -}}
+<script type="module">
+    const api = document.modelContext;
+    if (api && typeof api.registerTool === "function") {
+        const ready = import({{ $webmcp.RelPermalink | jsonify | safeJS }})
+            .then(({ registerWebMCPTools }) =>
+                registerWebMCPTools(api, {
+                    catalogURL: {{ $catalog | jsonify | safeJS }},
+                    pagefindURL: {{ "pagefind/pagefind.js" | relURL | jsonify | safeJS }},
+                })
+            )
+            .catch((error) => console.error("WebMCP registration failed", error));
+        if (typeof api.waitForToolsUntil === "function") {
+            api.waitForToolsUntil(ready);
+        }
+    }
+</script>
+{{- end -}}
+{{- end -}}
